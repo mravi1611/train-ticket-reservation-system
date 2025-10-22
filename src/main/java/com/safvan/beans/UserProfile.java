@@ -1,75 +1,95 @@
 package com.safvan.beans;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.Lob;
-import javax.persistence.Table;
+import javax.persistence.*;
 
-import lombok.Getter;
-import lombok.Setter;
-
-/**
- * UserProfile class represents the profile information of a user.
- *
- * This class contains information such as first name, last name, address, phone
- * number, and profile image.
- *
- * @author Safvan
- * @version 1.0
- * @since 1.0
- */
 @Entity
 @Table(name = "user_profiles")
-@Getter
-@Setter
 public class UserProfile {
 
-	/**
-	 * The unique identifier for the user profile.
-	 */
-	@Id
-	@GeneratedValue(strategy = GenerationType.AUTO)
-	@Column(name = "profile_id")
-	private Integer profileId;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "profile_id")
+    private Integer profileId;
 
-	/**
-	 * The first name of the user.
-	 */
-	@Column(name = "first_name")
-	private String firstName;
+    @Column(name = "first_name")
+    private String firstName;
 
-	/**
-	 * The last name of the user.
-	 */
-	@Column(name = "last_name")
-	private String lastName;
+    @Column(name = "last_name")
+    private String lastName;
 
-	/**
-	 * The address of the user.
-	 */
-	@Column(name = "address")
-	private String address;
+    @Column(name = "address")
+    private String address;
 
-	/**
-	 * The phone number of the user.
-	 */
-	@Column(name = "phone_number")
-	private String phoneNumber;
+    @Column(name = "phone_number")
+    private String phoneNumber;
 
-	/**
-	 * The profile image of the user .this will be displayed when user access his
-	 * profile
-	 */
-	@Lob
-	private byte[] image;
+    @Lob
+    private byte[] image;
 
-	@Override
-	public String toString() {
-		return "UserProfile [profileId=" + profileId + ", firstName=" + firstName + ", lastName=" + lastName
-				+ ", address=" + address + ", phoneNumber=" + phoneNumber + "]";
-	}
+    // Constructors
+    public UserProfile() {}
 
+    public UserProfile(Integer profileId, String firstName, String lastName, String address, String phoneNumber, byte[] image) {
+        this.profileId = profileId;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.address = address;
+        this.phoneNumber = phoneNumber;
+        this.image = image;
+    }
+
+    // Getters and Setters
+    public Integer getProfileId() {
+        return profileId;
+    }
+
+    public void setProfileId(Integer profileId) {
+        this.profileId = profileId;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+
+    public byte[] getImage() {
+        return image;
+    }
+
+    public void setImage(byte[] image) {
+        this.image = image;
+    }
+
+    @Override
+    public String toString() {
+        return "UserProfile [profileId=" + profileId + ", firstName=" + firstName + ", lastName=" + lastName
+                + ", address=" + address + ", phoneNumber=" + phoneNumber + "]";
+    }
 }

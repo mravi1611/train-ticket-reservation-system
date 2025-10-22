@@ -1,97 +1,102 @@
 package com.safvan.beans;
 
-import javax.persistence.CascadeType;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.EnumType;
-import javax.persistence.Enumerated;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.OneToOne;
-import javax.persistence.Table;
+import javax.persistence.*;
 
 import com.safvan.constants.UserRole;
-
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 
 /**
  * User class represents a user in the system.
  *
  * This class contains information about the user, such as username, password,
- * role, and profile.
- *
- * @author Safvan
- * @version 1.0
- * @since 1.0
+ * role, sessionId, and profile.
+ * 
+ * Getters and setters are manually defined to avoid dependency on Lombok.
+ * 
+ * Author: Safvan
+ * Version: 1.0
+ * Since: 1.0
  */
 @Entity
 @Table(name = "users")
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
 public class User {
 
-	/**
-	 * The unique identifier for the user.
-	 */
-	@Id
-	@GeneratedValue(strategy = GenerationType.AUTO)
-	@Column(name = "user_id")
-	private Integer userId;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "user_id")
+    private Integer userId;
 
-	/**
-	 * 
-	 * The username of the user.
-	 */
-	private String username;
+    private String username;
 
-	/**
-	 * The password of the user.
-	 */
-	private String password;
+    private String password;
 
-	/**
-	 * The role of the user.
-	 */
-	@Enumerated(EnumType.STRING)
-	private UserRole role;
+    @Enumerated(EnumType.STRING)
+    private UserRole role;
 
-	/**
-	 * The session ID of the user.
-	 */
-	@Column(name = "session_id")
-	private String sessionId;
+    @Column(name = "session_id")
+    private String sessionId;
 
-	/**
-	 * The profile information of the user.
-	 */
-	@OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
-	@JoinColumn(name = "profile_id")
-	private UserProfile userProfile;
+    @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @JoinColumn(name = "profile_id")
+    private UserProfile userProfile;
 
-	/**
-	 * One-to-one relationship between User and UserProfile entities.
-	 *
-	 * This association indicates that each User entity can be associated with only
-	 * one UserProfile entity, and vice versa.
-	 *
-	 * - fetch = FetchType.LAZY specifies that the associated UserProfile entity
-	 * should be loaded lazily, meaning it will be fetched from the database only
-	 * when it is explicitly accessed.
-	 *
-	 * - cascade = CascadeType.ALL specifies that any changes made to the User
-	 * entity should be cascaded to the associated UserProfile entity. This means
-	 * that if you save, update, or delete a User entity, the corresponding
-	 * UserProfile entity will also be saved, updated, or deleted.
-	 *
-	 * - @JoinColumn(name = "profile_id") indicates that the association is mapped
-	 * by a foreign key column named "profile_id" in the User table. This column
-	 * will hold the foreign key value referencing the primary key of the associated
-	 * UserProfile entity.
-	 */
+    // Constructors
+    public User() {}
+
+    public User(Integer userId, String username, String password, UserRole role, String sessionId, UserProfile userProfile) {
+        this.userId = userId;
+        this.username = username;
+        this.password = password;
+        this.role = role;
+        this.sessionId = sessionId;
+        this.userProfile = userProfile;
+    }
+
+    // Getters and Setters
+    public Integer getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Integer userId) {
+        this.userId = userId;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public UserRole getRole() {
+        return role;
+    }
+
+    public void setRole(UserRole role) {
+        this.role = role;
+    }
+
+    public String getSessionId() {
+        return sessionId;
+    }
+
+    public void setSessionId(String sessionId) {
+        this.sessionId = sessionId;
+    }
+
+    public UserProfile getUserProfile() {
+        return userProfile;
+    }
+
+    public void setUserProfile(UserProfile userProfile) {
+        this.userProfile = userProfile;
+    }
 }

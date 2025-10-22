@@ -1,88 +1,91 @@
 package com.safvan.beans;
 
-import java.time.LocalDate;
-
-import javax.persistence.EnumType;
-import javax.persistence.Enumerated;
-
-import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.lang.Nullable;
 
-import com.safvan.constants.TicketStatus;
+public class TrainDTO {
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+    @Nullable
+    private Long trainNo;
 
-/**
- * Represents a Data Transfer Object (DTO) for transferring ticket data.
- * 
- * The TicketDTO class is used to transfer ticket-related information between
- * different layers or components of the application.
- * 
- * @author Safvan
- * @version 1.0
- * @since 1.0
- * 
- */
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
-public class TicketDTO {
+    @Nullable
+    private String trainName;
 
-	/**
-	 * The unique identifier for the ticket.
-	 */
-	@Nullable
-	private String ticketId;
+    @Nullable
+    private String fromStation;
 
-	/**
-	 * The transaction ID associated with the ticket.
-	 */
-	@Nullable
-	private String transactionId;
-	
-	/**
-	 * The status of the ticket.
-	 */
-	@Enumerated(EnumType.STRING)
-	@Nullable
-	private TicketStatus ticketStatus;
+    @Nullable
+    private String toStation;
 
-	/**
-	 * The date of the journey.
-	 * 
-	 * This field represents the date of the journey for the ticket. It is annotated
-	 * with @DateTimeFormat and configured with the pattern "yyyy-MM-dd". This
-	 * allows automatic parsing and formatting of the date using the specified
-	 * pattern. register the LocalDateFormatter bean in application context to
-	 * enable the parsing and formatting of LocalDate objects.
-	 */
-	@DateTimeFormat(pattern = "yyyy-MM-dd")
-	private LocalDate journeyDate;
+    @Nullable
+    private Integer seats;
 
-	/**
-	 * The number of seats required for the ticket.
-	 */
-	private Integer seatsRequired;
+    @Nullable
+    private Double fare;
 
-	/**
-	 * The type of seat for the ticket.
-	 */
-	private String seatType;
+    // Constructors
+    public TrainDTO() {}
 
-	/**
-	 * The amount of the ticket.
-	 */
-	@Nullable
-	private Double ticketAmount;
+    public TrainDTO(Long trainNo, String trainName, String fromStation, String toStation, Integer seats, Double fare) {
+        this.trainNo = trainNo;
+        this.trainName = trainName;
+        this.fromStation = fromStation;
+        this.toStation = toStation;
+        this.seats = seats;
+        this.fare = fare;
+    }
 
-	/**
-	 * The TrainDTO object associated with the ticket.
-	 * 
-	 * This DTO represents the train information associated with the ticket.
-	 */
-	@Nullable
-	private TrainDTO trainDTO;
+    // Getters and Setters
+    public Long getTrainNo() {
+        return trainNo;
+    }
 
+    public void setTrainNo(Long trainNo) {
+        this.trainNo = trainNo;
+    }
+
+    public String getTrainName() {
+        return trainName;
+    }
+
+    public void setTrainName(String trainName) {
+        this.trainName = trainName;
+    }
+
+    public String getFromStation() {
+        return fromStation;
+    }
+
+    public void setFromStation(String fromStation) {
+        this.fromStation = fromStation;
+    }
+
+    public String getToStation() {
+        return toStation;
+    }
+
+    public void setToStation(String toStation) {
+        this.toStation = toStation;
+    }
+
+    public Integer getSeats() {
+        return seats;
+    }
+
+    public void setSeats(Integer seats) {
+        this.seats = seats;
+    }
+
+    public Double getFare() {
+        return fare;
+    }
+
+    public void setFare(Double fare) {
+        this.fare = fare;
+    }
+
+    @Override
+    public String toString() {
+        return "TrainDTO [trainNo=" + trainNo + ", trainName=" + trainName + ", fromStation=" + fromStation
+                + ", toStation=" + toStation + ", seats=" + seats + ", fare=" + fare + "]";
+    }
 }
